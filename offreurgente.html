@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Offre Urgente - Forgify Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Orbitron',sans-serif;
+  background:black;
+  color:white;
+  overflow:hidden;
+}
+
+/* BACKGROUND ANIMÉ */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#ff0000,#000);
+  animation:pulseBg 2s infinite alternate;
+  z-index:-1;
+}
+
+@keyframes pulseBg{
+  from{opacity:0.6}
+  to{opacity:1}
+}
+
+/* CONTENU */
+.container{
+  text-align:center;
+  padding:80px 20px;
+}
+
+/* TITRE */
+h1{
+  font-size:50px;
+  color:#ff2a2a;
+  text-shadow:0 0 20px red,0 0 40px red;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:0.5}
+}
+
+/* TEXTE */
+p{
+  margin-top:20px;
+  font-size:16px;
+  opacity:0.8;
+}
+
+/* TIMER */
+.timer{
+  font-size:40px;
+  margin:30px 0;
+  color:#ffcc00;
+  text-shadow:0 0 15px #ffcc00;
+}
+
+/* CARD */
+.card{
+  margin:30px auto;
+  max-width:350px;
+  padding:30px;
+  border:2px solid red;
+  border-radius:15px;
+  background:rgba(0,0,0,0.6);
+  box-shadow:0 0 30px red;
+}
+
+/* PRIX */
+.price{
+  font-size:32px;
+  margin:15px 0;
+  color:#ffcc00;
+}
+
+/* BTN */
+.btn{
+  display:block;
+  margin-top:20px;
+  padding:15px;
+  border-radius:8px;
+  background:red;
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+
+.btn:hover{
+  background:#ff4d4d;
+}
+
+/* WARNING */
+.warning{
+  margin-top:20px;
+  font-size:12px;
+  color:#ff6666;
+  animation:blink 1.5s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ OFFRE URGENTE ⚡</h1>
+
+<p>Accès immédiat pendant 24h seulement</p>
+
+<div class="timer" id="timer">24:00:00</div>
+
+<div class="card">
+  <h2>Accès Express</h2>
+  <div class="price">9 900 Ar</div>
+  <p>Accès complet pendant 24h + certificat rapide</p>
+
+  <a href="#" class="btn">ACCÉDER MAINTENANT</a>
+
+  <div class="warning">⚠ Offre limitée — disparaît bientôt</div>
+</div>
+
+</div>
+
+<script>
+// Timer 24h
+let time = 86400;
+
+function updateTimer(){
+  let h = Math.floor(time/3600);
+  let m = Math.floor((time%3600)/60);
+  let s = time%60;
+
+  document.getElementById("timer").innerText =
+    `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+
+  time--;
+}
+
+setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>

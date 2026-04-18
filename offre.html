@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+A<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes Offres</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      background: #f9fdfc;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ══════════════════════════════════════
+       🌿 FOND PREMIUM — DÉGRADÉ + VAGUES
+    ══════════════════════════════════════ */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(255,255,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(0,80,40,0.45) 0%, transparent 60%),
+        linear-gradient(135deg, #22d472 0%, #1abb64 40%, #0f8a47 100%);
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════════════
+       ✨ CERCLES DÉCORATIFS ANIMÉS
+    ══════════════════════════════════════ */
+    .bg-circle {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0.12;
+      animation: floatCircle 8s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-circle.c1 {
+      width: 500px; height: 500px;
+      background: white;
+      top: -150px; left: -100px;
+      animation-delay: 0s;
+    }
+    .bg-circle.c2 {
+      width: 300px; height: 300px;
+      background: white;
+      bottom: -80px; right: -60px;
+      animation-delay: 2s;
+    }
+    .bg-circle.c3 {
+      width: 180px; height: 180px;
+      background: white;
+      top: 40%; right: 10%;
+      animation-delay: 4s;
+      opacity: 0.08;
+    }
+    .bg-circle.c4 {
+      width: 80px; height: 80px;
+      background: #ffff00;
+      top: 15%; left: 55%;
+      animation-delay: 1s;
+      opacity: 0.1;
+    }
+
+    @keyframes floatCircle {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%       { transform: translateY(-30px) scale(1.05); }
+    }
+
+    /* ══════════════════════════════════════
+       🔶 GRID PATTERN LÉGER
+    ══════════════════════════════════════ */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════
+       🏷 BADGE HAUT DE PAGE
+    ══════════════════════════════════════ */
+    .top-badge {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding-top: 28px;
+    }
+
+    .top-badge span {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* ══════════════════════════════════════
+       🔥 TITRE LÉGENDAIRE
+    ══════════════════════════════════════ */
+    .mega-title {
+      margin: 14px auto 0;
+      font-size: 68px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 10px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      line-height: 1;
+
+      background: linear-gradient(270deg,
+        #ff0080, #ff8c00, #ffe000,
+        #00ffcc, #00cfff, #a855f7, #ff0080);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientFlow 4s ease infinite;
+
+      filter: drop-shadow(0 0 12px rgba(168,85,247,0.9))
+              drop-shadow(0 0 30px rgba(0,207,255,0.6))
+              drop-shadow(0 0 60px rgba(255,0,128,0.4));
+    }
+
+    .mega-title::before {
+      content: "NOS OFFRES";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: linear-gradient(120deg,
+        transparent 0%, rgba(255,255,255,0.85) 50%, transparent 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shine 3s ease-in-out infinite;
+    }
+
+    @keyframes gradientFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes shine {
+      0%   { background-position: -200% 0; }
+      60%  { background-position: 200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* LIGNE NÉON */
+    .neon-line {
+      height: 3px;
+      margin: 12px auto 0;
+      width: 55%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, transparent, #ffffff, #05493c, #ffffff, transparent);
+      animation: lineGlow 3s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes lineGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(255,255,255,0.4), 0 0 20px rgba(0,255,200,0.3); opacity: 0.8; }
+      50%       { box-shadow: 0 0 16px rgba(255,255,255,0.8), 0 0 40px rgba(0,255,200,0.6); opacity: 1; }
+    }
+
+    /* SOUS-TITRE */
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      margin-top: 8px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ══════════════════════════════════════
+       🧩 CONTENEUR CARTES
+    ══════════════════════════════════════ */
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      width: 100%;
+      padding: 0 20px;
+      z-index: 10;
+    }
+
+    /* ══════════════════════════════════════
+       💎 CARTE WORLD-CLASS
+    ══════════════════════════════════════ */
+    .card {
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-top: 1px solid rgba(255,255,255,0.5);
+
+      padding: 28px 22px;
+      border-radius: 24px;
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.3);
+      text-align: center;
+      width: 225px;
+      transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* EFFET REFLET INTERNE */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent);
+      border-radius: 24px 24px 0 0;
+      pointer-events: none;
+    }
+
+    /* BARRE COLORÉE EN HAUT */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 20%; right: 20%;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      transition: all 0.4s ease;
+    }
+
+    .card.basique::after  { background: linear-gradient(90deg, #74ebd5, #9face6); }
+    .card.premium::after  { background: linear-gradient(90deg, #f7971e, #ffd200); }
+    .card.pro::after      { background: linear-gradient(90deg, #da22ff, #9733ee); }
+    .card.urgente::after  { background: linear-gradient(90deg, #ff416c, #ff4b2b); }
+
+    .card:hover {
+      transform: translateY(-16px) scale(1.04);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.16);
+    }
+
+    .card:hover::after {
+      left: 0; right: 0;
+    }
+
+    /* ICÔNE CARTE */
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.2) rotate(-5deg);
+    }
+
+    /* BADGE POPULAIRE */
+    .badge-popular {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #5a3800;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(255,180,0,0.4);
+    }
+
+    /* TITRE CARTE */
+    .card h2 {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* PRIX */
+    .card-price {
+      font-size: 26px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .card-price span {
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    /* SÉPARATEUR */
+    .card-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 12px 0;
+    }
+
+    /* TEXTE */
+    .card p {
+      color: rgba(255,255,255,0.8);
+      font-size: 12.5px;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    /* ══════════════════════════════════════
+       🔵 BOUTONS WORLD-CLASS
+    ══════════════════════════════════════ */
+    .btn {
+      color: white;
+      padding: 11px 26px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-basique  { background: linear-gradient(135deg, #74ebd5, #9face6); color: #1a3a50; }
+    .btn-premium  { background: linear-gradient(135deg, #f7971e, #ffd200); color: #5a3800; }
+    .btn-pro      { background: linear-gradient(135deg, #da22ff, #9733ee); }
+    .btn-urgente  { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+
+    .btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+      letter-spacing: 2px;
+    }
+
+    /* Effet lumière bouton */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: 0.5s;
+    }
+
+    .btn:hover::before { left: 100%; }
+
+    /* ══════════════════════════════════════
+       🌟 PARTICULES FLOTTANTES
+    ══════════════════════════════════════ */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- FOND DÉCORATIF -->
+  <div class="grid-overlay"></div>
+  <div class="bg-circle c1"></div>
+  <div class="bg-circle c2"></div>
+  <div class="bg-circle c3"></div>
+  <div class="bg-circle c4"></div>
+
+  <!-- BADGE -->
+  <div class="top-badge">
+    <span>✦ Forgify Academy ✦</span>
+  </div>
+
+  <!-- TITRE LÉGENDAIRE -->
+  <h1 class="mega-title">NOS OFFRES</h1>
+  <div class="neon-line"></div>
+  <p class="subtitle">Choisissez la formule qui vous convient</p>
+
+  <!-- CARTES -->
+  <div class="container">
+
+    <div class="card basique">
+      <span class="card-icon">🌱</span>
+      <h2>Basique</h2>
+      <div class="card-price">Gratuit<span> /mois</span></div>
+      <div class="card-divider"></div>
+      <p>Accès aux cours essentiels pour débuter facilement.</p>
+      <a href="offrebasique.html" class="btn btn-basique">Choisir</a>
+    </div>
+
+    <div class="card premium">
+      <div class="badge-popular">⭐ Populaire</div>
+      <span class="card-icon">💎</span>
+      <h2>Premium</h2>
+      <div class="card-price">20 000<span> Ar/mois</span></div>
+      <div class="card-divider"></div>
+      <p>Accès complet avec support et accompagnement + certificat.</p>
+      <a href="offrepremium.html" class="btn btn-premium">Choisir</a>
+    </div>
+
+    <div class="card pro">
+      <span class="card-icon">🚀</span>
+      <h2>Pro</h2>
+      <div class="card-price">59 000<span> Ar/mois</span></div>
+      <div class="card-divider"></div>
+      <p>Formation avancée + certificat officiel inclus.</p>
+      <a href="offrepro.html" class="btn btn-pro">Choisir</a>
+    </div>
+
+    <div class="card urgente">
+      <span class="card-icon">⚡</span>
+      <h2>Urgente</h2>
+      <div class="card-price">9 900<span> Ar/24h</span></div>
+      <div class="card-divider"></div>
+      <p>Accès immédiat 24h pour apprentissage rapide + certificat.</p>
+      <a href="offreurgente.html" class="btn btn-urgente">Choisir</a>
+    </div>
+
+  </div>
+
+  <script>
+    // Particules flottantes
+    const colors = ['rgba(255,255,255,0.6)', 'rgba(0,255,200,0.5)', 'rgba(255,220,0,0.4)', 'rgba(255,80,150,0.4)'];
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 4 + Math.random() * 8;
+      p.style.cssText = `
+        width: ${size}px;
+        height: ${size}px;
+        left: ${Math.random() * 100}%;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        animation-duration: ${6 + Math.random() * 10}s;
+        animation-delay: ${Math.random() * 8}s;
+        box-shadow: 0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]};
+      `;
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>

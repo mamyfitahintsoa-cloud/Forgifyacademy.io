@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Offre Premium - Forgify Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background: radial-gradient(circle at top, #0f0f1c, #050509);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+.header{
+  text-align:center;
+  padding:60px 20px 30px;
+}
+
+.header h1{
+  font-size:48px;
+  font-weight:900;
+  background:linear-gradient(90deg,#ffd700,#ff8c00,#ff00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.header p{
+  opacity:0.6;
+  margin-top:10px;
+}
+
+/* GRID */
+.courses{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  padding:40px;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:25px;
+  backdrop-filter:blur(20px);
+  transition:0.4s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* glow border */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  padding:1px;
+  background:linear-gradient(120deg,#ff00ff,#00ffff,#ffd700);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  opacity:0.4;
+}
+
+.card:hover{
+  transform:translateY(-12px) scale(1.03);
+  box-shadow:0 20px 60px rgba(0,0,0,0.7);
+}
+
+/* ICON */
+.icon{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+/* TITLE */
+.card h2{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+.card p{
+  font-size:13px;
+  opacity:0.7;
+  margin-bottom:15px;
+}
+
+/* MODULE LIST */
+.modules{
+  font-size:12px;
+  opacity:0.8;
+  margin-bottom:15px;
+  line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+  display:block;
+  text-align:center;
+  padding:12px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff00ff,#00ffff);
+  font-weight:700;
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px rgba(0,255,255,0.6);
+}
+
+/* BADGE */
+.badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#ffd700;
+  color:black;
+  font-size:10px;
+  padding:5px 10px;
+  border-radius:20px;
+  font-weight:800;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:30px;
+  opacity:0.5;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>Offre Premium 💎</h1>
+  <p>Accès complet aux formations professionnelles</p>
+</div>
+
+<div class="courses">
+
+<!-- DEV WEB -->
+<div class="card">
+  <div class="badge">TOP</div>
+  <div class="icon">💻</div>
+  <h2>Développement Web Complet</h2>
+  <p>De zéro à développeur web.</p>
+  <div class="modules">
+    ✔ HTML / CSS<br>
+    ✔ JavaScript<br>
+    ✔ Responsive design<br>
+    ✔ Projet réel
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<!-- MARKETING -->
+<div class="card">
+  <div class="icon">📈</div>
+  <h2>Marketing Digital</h2>
+  <p>Apprends à vendre en ligne.</p>
+  <div class="modules">
+    ✔ Facebook Ads<br>
+    ✔ Copywriting<br>
+    ✔ Tunnel de vente<br>
+    ✔ Email marketing
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<!-- BUSINESS -->
+<div class="card">
+  <div class="icon">💼</div>
+  <h2>Business en Ligne</h2>
+  <p>Lance ton business rentable.</p>
+  <div class="modules">
+    ✔ Idée rentable<br>
+    ✔ Branding<br>
+    ✔ Offre<br>
+    ✔ Automatisation
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<!-- IA -->
+<div class="card">
+  <div class="icon">🤖</div>
+  <h2>Automatisation & IA</h2>
+  <p>Utilise l’intelligence artificielle.</p>
+  <div class="modules">
+    ✔ Outils IA<br>
+    ✔ Automatisation<br>
+    ✔ Bots<br>
+    ✔ No-code
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<!-- DESIGN -->
+<div class="card">
+  <div class="icon">🎨</div>
+  <h2>Design & Branding</h2>
+  <p>Crée des visuels professionnels.</p>
+  <div class="modules">
+    ✔ Canva<br>
+    ✔ Identité visuelle<br>
+    ✔ UI design<br>
+    ✔ Réseaux sociaux
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<!-- FREELANCE -->
+<div class="card">
+  <div class="icon">💰</div>
+  <h2>Freelance</h2>
+  <p>Gagne tes premiers revenus.</p>
+  <div class="modules">
+    ✔ Fiverr<br>
+    ✔ Upwork<br>
+    ✔ Clients<br>
+    ✔ Pricing
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Forgify Academy — Premium Learning Experience
+</div>
+
+</body>
+</html>

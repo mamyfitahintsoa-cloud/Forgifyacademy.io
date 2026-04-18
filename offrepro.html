@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Offre Pro - Forgify Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:linear-gradient(135deg,#03221a,#062631,#0680b4);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* 🌌 PARTICLES BACKGROUND */
+canvas{
+  position:fixed;
+  top:0;left:0;
+  z-index:-1;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 20px;
+}
+
+.hero h1{
+  font-size:60px;
+  font-weight:800;
+  background:linear-gradient(90deg,#00f5ff,#7f5af0,#ff00ff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glowText 3s infinite alternate;
+}
+
+@keyframes glowText{
+  from{filter:drop-shadow(0 0 10px #7f5af0)}
+  to{filter:drop-shadow(0 0 25px #00f5ff)}
+}
+
+.hero p{
+  opacity:0.6;
+  margin-top:15px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:40px;
+  padding:40px;
+  perspective:1000px;
+}
+
+/* CARD 3D */
+.card{
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:30px;
+  backdrop-filter:blur(20px);
+  transform-style:preserve-3d;
+  transition:transform 0.4s ease, box-shadow 0.4s;
+  position:relative;
+}
+
+/* 3D hover */
+.card:hover{
+  transform:rotateX(10deg) rotateY(-10deg) scale(1.05);
+  box-shadow:0 30px 80px rgba(0,0,0,0.8);
+}
+
+/* glow border */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:20px;
+  padding:1px;
+  background:linear-gradient(120deg,#00f5ff,#7f5af0,#ff00ff);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  opacity:0.4;
+}
+
+/* shine effect */
+.card::after{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.15),transparent);
+  transform:rotate(25deg);
+  transition:0.6s;
+}
+
+.card:hover::after{
+  left:100%;
+}
+
+/* CONTENT */
+.card h2{
+  margin-bottom:10px;
+}
+
+.card p{
+  opacity:0.7;
+  margin-bottom:15px;
+}
+
+.modules{
+  font-size:13px;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+/* BTN */
+.btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#7f5af0,#00f5ff);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px #00f5ff;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:30px;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="hero">
+  <h1>Offre Pro 🚀</h1>
+  <p>Maîtrise totale + compétences professionnelles</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+  <h2>Développement Full Stack</h2>
+  <p>Maîtrise complète du web.</p>
+  <div class="modules">
+    ✔ Backend<br>
+    ✔ API<br>
+    ✔ Projet SaaS
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<div class="card">
+  <h2>Marketing Avancé</h2>
+  <p>Domine la publicité digitale.</p>
+  <div class="modules">
+    ✔ Ads avancées<br>
+    ✔ Funnel<br>
+    ✔ Scaling
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<div class="card">
+  <h2>Business Scaling</h2>
+  <p>Développe ton entreprise.</p>
+  <div class="modules">
+    ✔ Growth<br>
+    ✔ Automatisation<br>
+    ✔ Stratégie
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+<div class="card">
+  <h2>IA Pro</h2>
+  <p>Exploite l’IA avancée.</p>
+  <div class="modules">
+    ✔ API IA<br>
+    ✔ Bots<br>
+    ✔ Automatisation
+  </div>
+  <a href="#" class="btn">Accéder</a>
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 Forgify Academy — PRO LEVEL
+</div>
+
+<script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<80;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*2,
+    dx:(Math.random()-0.5),
+    dy:(Math.random()-0.5)
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle="rgba(0,255,255,0.6)";
+    ctx.fill();
+
+    p.x+=p.dx;
+    p.y+=p.dy;
+
+    if(p.x<0||p.x>canvas.width)p.dx*=-1;
+    if(p.y<0||p.y>canvas.height)p.dy*=-1;
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>

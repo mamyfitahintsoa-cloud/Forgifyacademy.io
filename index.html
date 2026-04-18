@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mon Site</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden; /* bloque le scroll si tu veux page fixe */
+      height: 100%;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .btn-wrapper {
+      position: fixed;
+      left: 100px;
+      top: 77%;
+      transform: translateY(-50%);
+    }
+
+    .btn-certificat {
+      background: linear-gradient(135deg, #13cc3b, #0d47a1);
+      color: rgb(245, 239, 239);
+      border: none;
+      padding: 18px 40px;
+      font-size: 17px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 20px rgba(113, 163, 140, 0.5);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-certificat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+
+    .btn-certificat:hover::before {
+      left: 100%;
+    }
+
+    .btn-certificat:hover {
+      background: linear-gradient(135deg, #1558b0, #0a2e6e);
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(26, 115, 232, 0.7);
+    }
+  </style>
+</head>
+
+<body>
+
+  <object id="monSvg" data="design intro.svg" type="image/svg+xml" width="100%"></object>
+
+  <div class="btn-wrapper">
+    <button class="btn-certificat" onclick="window.open('offre.html', '_blank')">
+      OBTENIR UN CERTIFICAT
+    </button>
+  </div>
+
+  <script>
+    const obj = document.getElementById('monSvg');
+
+    obj.addEventListener('load', function () {
+      const svgDoc = obj.contentDocument;
+      const tousLesTextes = svgDoc.querySelectorAll('text');
+
+      tousLesTextes.forEach(function (el) {
+        if (
+          el.textContent.includes('DÉBUTER') ||
+          el.textContent.includes('APRENTISSAGE')
+        ) {
+          el.style.display = 'none';
+        }
+      });
+    });
+  </script>
+  
+
+</body>l
+</html>
